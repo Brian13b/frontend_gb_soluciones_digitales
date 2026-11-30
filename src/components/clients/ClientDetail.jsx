@@ -146,7 +146,7 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
   }
 
   const statusConfig = STATUS_COLORS[formData.status] || STATUS_COLORS.lead
-  const sourceConfig = SOURCE_COLORS[client.source] || { label: "Desconocido", color: "text-white/70", bg: "bg-white/5", ring: "ring-white/10" }
+  const sourceConfig = SOURCE_COLORS[client.source] || { label: "Desconocido", color: "text-ink/70", bg: "bg-ink/5", ring: "ring-ink/10" }
 
   return (
     <motion.div
@@ -156,25 +156,25 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
       className="h-full flex flex-col"
     >
-      <div className="flex items-center justify-between px-4 md:px-8 py-4 md:py-6 border-b border-white/[0.06] bg-charcoal-900/50 backdrop-blur-md sticky top-0 z-10">
+      <div className="flex items-center justify-between px-4 md:px-8 py-4 md:py-6 border-b border-ink/[0.06] bg-charcoal-900/50 backdrop-blur-md sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="md:hidden p-2 -ml-2 text-white/50 hover:text-white bg-white/5 rounded-lg"
+            className="md:hidden p-2 -ml-2 text-ink/50 hover:text-ink bg-ink/5 rounded-lg"
           >
             <ChevronLeft size={20} />
           </button>
 
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h2 className="text-base md:text-lg font-bold text-white truncate max-w-[150px] md:max-w-xs">
+              <h2 className="text-base md:text-lg font-bold text-ink truncate max-w-[150px] md:max-w-xs">
                 {formData.name}
               </h2>
               <Badge color={statusConfig.color} bg={statusConfig.bg} ring={statusConfig.ring}>
                 {statusConfig.label}
               </Badge>
             </div>
-            <p className="text-[10px] md:text-xs text-white/35">
+            <p className="text-[10px] md:text-xs text-ink/45">
               {formatDateTime(client.created_at)}
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
           <button
             onClick={() => setConfirmDeleteOpen(true)}
             disabled={saving}
-            className="p-2 text-white/30 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+            className="p-2 text-ink/45 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
             title="Eliminar cliente"
           >
             <Trash2 size={18} />
@@ -195,7 +195,7 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
       <div className="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-6 scrollbar-none">
         <Card>
           <div className="p-6 space-y-4">
-            <p className="text-xs font-semibold text-white/40 uppercase tracking-wide">Información de Contacto</p>
+            <p className="text-xs font-semibold text-ink/40 uppercase tracking-wide">Información de Contacto</p>
             <Input
               label="Nombre"
               value={formData.name}
@@ -220,7 +220,7 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
 
         <Card>
           <div className="p-6 space-y-4">
-            <p className="text-xs font-semibold text-white/40 uppercase tracking-wide">Detalles</p>
+            <p className="text-xs font-semibold text-ink/40 uppercase tracking-wide">Detalles</p>
             <Input
               label="Empresa"
               value={formData.company_name}
@@ -228,10 +228,10 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
               placeholder="Nombre de la empresa"
             />
             <div>
-              <label className="block mb-2 text-sm font-medium text-white/70">Estado</label>
+              <label className="block mb-2 text-sm font-medium text-ink/70">Estado</label>
               <button
                 onClick={handleStatusCycle}
-                className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-white/10 text-white text-left hover:border-gb-500/60 hover:ring-2 hover:ring-gb-500/20 transition-all duration-200 font-medium"
+                className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-ink/10 text-ink text-left hover:border-gb-500/60 hover:ring-2 hover:ring-gb-500/20 transition-all duration-200 font-medium"
               >
                 {statusConfig.label}
               </button>
@@ -241,29 +241,29 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
 
         <Card>
           <div className="p-6 space-y-4">
-            <p className="text-xs font-semibold text-white/40 uppercase tracking-wide">Notas</p>
+            <p className="text-xs font-semibold text-ink/40 uppercase tracking-wide">Notas</p>
             <textarea
               value={formData.notes}
               onChange={(e) => handleFieldChange("notes", e.target.value)}
               placeholder="Agrega notas sobre este cliente..."
-              className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-white/10 text-white placeholder-white/30 outline-none focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/20 transition-all duration-200 resize-none min-h-24 font-mono text-sm"
+              className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-ink/10 text-ink placeholder-ink/40 outline-none focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/20 transition-all duration-200 resize-none min-h-24 font-mono text-sm"
             />
           </div>
         </Card>
 
         <Card>
           <div className="p-6 space-y-4">
-            <p className="text-xs font-semibold text-white/40 uppercase tracking-wide">Información</p>
+            <p className="text-xs font-semibold text-ink/40 uppercase tracking-wide">Información</p>
             <div className="space-y-3">
               <div>
-                <p className="text-xs text-white/40 mb-1">Origen</p>
+                <p className="text-xs text-ink/40 mb-1">Origen</p>
                 <Badge color={sourceConfig.color} bg={sourceConfig.bg} ring={sourceConfig.ring}>
                   {sourceConfig.label}
                 </Badge>
               </div>
               {client.conversation_id && (
                 <div>
-                  <p className="text-xs text-white/40 mb-2">Conversación</p>
+                  <p className="text-xs text-ink/40 mb-2">Conversación</p>
                   <a
                     href={`/conversaciones?id=${client.conversation_id}`}
                     className="flex items-center gap-2 text-xs text-gb-300 hover:text-gb-200 transition-colors"
@@ -278,7 +278,7 @@ export default function ClientDetail({ clientId, onBack, onStatusChanged }) {
       </div>
 
       {hasChanges && (
-        <div className="px-4 md:px-8 py-4 border-t border-white/[0.06] bg-charcoal-900/50 backdrop-blur-md sticky bottom-0 z-10 flex items-center justify-end gap-2">
+        <div className="px-4 md:px-8 py-4 border-t border-ink/[0.06] bg-charcoal-900/50 backdrop-blur-md sticky bottom-0 z-10 flex items-center justify-end gap-2">
           <Button
             variant="secondary"
             onClick={handleDiscard}

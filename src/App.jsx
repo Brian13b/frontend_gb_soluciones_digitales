@@ -1,52 +1,48 @@
-import { Routes, Route } from "react-router-dom"
+import { useEffect } from "react"
+import { Routes, Route, useNavigate } from "react-router-dom"
 import LoginPage from "./pages/LoginPage"
 import DashboardPage from "./pages/DashboardPage"
 import ConversationsPage from "./pages/ConversationsPage"
 import ClientsPage from "./pages/ClientsPage"
 import ProjectsPage from "./pages/ProjectsPage"
+import QuotesPage from "./pages/QuotesPage"
+import BoardPage from "./pages/BoardPage"
+import CalendarPage from "./pages/CalendarPage"
 import NotFoundPage from "./pages/NotFoundPage"
 import ProtectedRoute from "./components/ProtectedRoute"
- 
+
+const PROTECTED_ROUTES = [
+  { path: "/", element: <DashboardPage /> },
+  { path: "/conversaciones", element: <ConversationsPage /> },
+  { path: "/clientes", element: <ClientsPage /> },
+  { path: "/tablero", element: <BoardPage /> },
+  { path: "/calendario", element: <CalendarPage /> },
+  { path: "/proyectos", element: <ProjectsPage /> },
+  { path: "/presupuestos", element: <QuotesPage /> },
+]
+
 export default function App() {
+  const navigate = useNavigate()
+
+  // Al tocar una notificación push con la app abierta, el service worker pide navegar
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return
+    const onMessage = (event) => {
+      if (event.data?.type === "NAVIGATE" && typeof event.data.url === "string") {
+        navigate(event.data.url)
+      }
+    }
+    navigator.serviceWorker.addEventListener("message", onMessage)
+    return () => navigator.serviceWorker.removeEventListener("message", onMessage)
+  }, [navigate])
+
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
- 
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <DashboardPage />
-          </ProtectedRoute>
-        }
-      />
- 
-      <Route
-        path="/conversaciones"
-        element={
-          <ProtectedRoute>
-            <ConversationsPage />
-          </ProtectedRoute>
-        }
-      />
 
-      <Route
-        path="/clientes"
-        element={
-          <ProtectedRoute>
-            <ClientsPage />
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/proyectos"
-        element={
-          <ProtectedRoute>
-            <ProjectsPage />
-          </ProtectedRoute>
-        }
-      />
+      {PROTECTED_ROUTES.map(({ path, element }) => (
+        <Route key={path} path={path} element={<ProtectedRoute>{element}</ProtectedRoute>} />
+      ))}
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

@@ -17,11 +17,8 @@ export const conversationsService = {
     return api.delete(`/api/conversations/${id}`)
   },
  
-  createContactAttempt(conversationId, developerId, payload) {
-    return api.post(
-      `/api/conversations/${conversationId}/contact-attempt?developer_id=${developerId}`,
-      payload
-    )
+  createContactAttempt(conversationId, payload) {
+    return api.post(`/api/conversations/${conversationId}/contact-attempt`, payload)
   },
  
   getContactAttempts(conversationId) {

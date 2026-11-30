@@ -3,7 +3,9 @@ import Spinner from "../ui/Spinner"
 import EmptyState from "../ui/EmptyState"
 import ProjectCard from "./ProjectCard"
 
-export default function ProjectGrid({ projects, loading, onCardClick }) {
+export default function ProjectGrid({ projects, loading, onCardClick, clientById }) {
+  const clientOf = (p) => clientById?.get(p.client_id)
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
@@ -28,6 +30,7 @@ export default function ProjectGrid({ projects, loading, onCardClick }) {
         <ProjectCard
           key={project.id}
           project={project}
+          client={clientOf(project)}
           onClick={() => onCardClick(project)}
         />
       ))}

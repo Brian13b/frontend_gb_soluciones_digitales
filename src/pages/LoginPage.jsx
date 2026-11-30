@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
-import Input from "../components/ui/Input"
-import Button from "../components/ui/Button"
 import { useAuth } from "../context/AuthContext"
 
 export default function LoginPage() {
@@ -57,8 +55,8 @@ export default function LoginPage() {
           >
             <img src="/logo-grande.jpeg" alt="GB" className="w-full h-full object-cover" />
           </motion.div>
-          <h1 className="text-2xl font-bold text-white leading-tight">GB Soluciones Digitales</h1>
-          <p className="text-sm text-white/50 mt-2">Panel administrativo</p>
+          <h1 className="text-2xl font-bold text-ink leading-tight">GB Soluciones Digitales</h1>
+          <p className="text-sm text-ink/50 mt-2">Panel administrativo</p>
         </div>
 
         {/* Form */}
@@ -71,7 +69,7 @@ export default function LoginPage() {
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           >
             <label className="block">
-              <span className="block mb-2.5 text-sm font-medium text-white/75">Email</span>
+              <span className="block mb-2.5 text-sm font-medium text-ink/75">Email</span>
               <input
                 type="email"
                 value={email}
@@ -79,8 +77,8 @@ export default function LoginPage() {
                 onFocus={() => setFocused("email")}
                 onBlur={() => setFocused(null)}
                 placeholder="tu@email.com"
-                className="w-full px-4 py-3.5 rounded-2xl bg-charcoal-900/60 border border-white/8
-                  text-white placeholder-white/30 outline-none
+                className="w-full px-4 py-3.5 rounded-2xl bg-charcoal-900/60 border border-ink/8
+                  text-ink placeholder-ink/30 outline-none
                   focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/30 focus:bg-charcoal-900/80
                   transition-all duration-300 backdrop-blur-sm"
                 required
@@ -96,7 +94,7 @@ export default function LoginPage() {
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           >
             <label className="block">
-              <span className="block mb-2.5 text-sm font-medium text-white/75">Contraseña</span>
+              <span className="block mb-2.5 text-sm font-medium text-ink/75">Contraseña</span>
               <input
                 type="password"
                 value={password}
@@ -104,8 +102,8 @@ export default function LoginPage() {
                 onFocus={() => setFocused("password")}
                 onBlur={() => setFocused(null)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3.5 rounded-2xl bg-charcoal-900/60 border border-white/8
-                  text-white placeholder-white/30 outline-none
+                className="w-full px-4 py-3.5 rounded-2xl bg-charcoal-900/60 border border-ink/8
+                  text-ink placeholder-ink/30 outline-none
                   focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/30 focus:bg-charcoal-900/80
                   transition-all duration-300 backdrop-blur-sm"
                 required

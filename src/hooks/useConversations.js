@@ -6,10 +6,11 @@ export function useConversations(filters) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
  
+  const filtersKey = JSON.stringify(filters ?? {})
   const fetchConversations = useCallback(async () => {
     try {
       setLoading(true)
-      const data = await conversationsService.list(filters)
+      const data = await conversationsService.list(JSON.parse(filtersKey))
       setConversations(data)
       setError(null)
     } catch (err) {
@@ -17,7 +18,7 @@ export function useConversations(filters) {
     } finally {
       setLoading(false)
     }
-  }, [JSON.stringify(filters)])
+  }, [filtersKey])
  
   useEffect(() => {
     fetchConversations()

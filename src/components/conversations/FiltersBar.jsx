@@ -7,7 +7,7 @@ export default function FiltersBar({ estado, canal, onEstadoChange, onCanalChang
       <div className="flex gap-3">
         <div className="flex-1 min-w-0">
           <Select value={estado || ""} onChange={(e) => onEstadoChange(e.target.value || null)}>
-            <option value="">Todos los estados</option>
+            <option value="">Estado: todos</option>
             <option value="ABIERTA">Pendientes</option>
             <option value="CONTACTADA">Contactadas</option>
             <option value="FINALIZADA">Finalizadas</option>
@@ -15,7 +15,7 @@ export default function FiltersBar({ estado, canal, onEstadoChange, onCanalChang
         </div>
         <div className="flex-1 min-w-0">
           <Select value={canal || ""} onChange={(e) => onCanalChange(e.target.value || null)}>
-            <option value="">Todos los canales</option>
+            <option value="">Canal: todos</option>
             <option value="web">Sitio Web</option>
             <option value="whatsapp">WhatsApp</option>
           </Select>

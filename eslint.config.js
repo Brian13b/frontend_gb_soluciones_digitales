@@ -13,8 +13,13 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    rules: {
+      // Reglas del React Compiler demasiado estrictas para el patron actual de fetch en useEffect
+      'react-hooks/set-state-in-effect': 'off',
+      'react-hooks/use-memo': 'off',
+    },
     languageOptions: {
-      globals: globals.browser,
+      globals: { ...globals.browser, ...globals.serviceworker },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },

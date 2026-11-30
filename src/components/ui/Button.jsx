@@ -2,8 +2,8 @@ import { motion } from "framer-motion"
  
 const variants = {
   primary: "bg-gb-500 text-white hover:bg-gb-400 shadow-glow",
-  secondary: "bg-white/5 text-white/80 hover:bg-white/10 border border-white/10",
-  ghost: "text-white/60 hover:text-white hover:bg-white/5",
+  secondary: "bg-ink/5 text-ink/80 hover:bg-ink/10 border border-ink/10",
+  ghost: "text-ink/60 hover:text-ink hover:bg-ink/5",
   danger: "bg-red-500/10 text-red-300 hover:bg-red-500/20 border border-red-500/20",
 }
  
@@ -13,6 +13,7 @@ export default function Button({
   size = "md",
   className = "",
   disabled,
+  loading = false,
   ...props
 }) {
   const sizes = {
@@ -25,7 +26,8 @@ export default function Button({
     <motion.button
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 500, damping: 30 }}
-      disabled={disabled}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       className={`
         inline-flex items-center justify-center gap-2 rounded-xl font-medium
         transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none
@@ -33,6 +35,7 @@ export default function Button({
       `}
       {...props}
     >
+      {loading && <span className="size-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" aria-hidden="true" />}
       {children}
     </motion.button>
   )

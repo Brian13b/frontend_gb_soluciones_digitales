@@ -5,10 +5,11 @@ export function useProjects(filters = {}) {
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(false)
 
+  const filtersKey = JSON.stringify(filters)
   const refetch = useCallback(async () => {
     try {
       setLoading(true)
-      const data = await projectsService.list({ limit: 500, ...filters })
+      const data = await projectsService.list({ limit: 500, ...JSON.parse(filtersKey) })
       setProjects(data)
     } catch (err) {
       console.error(err)
@@ -16,7 +17,7 @@ export function useProjects(filters = {}) {
     } finally {
       setLoading(false)
     }
-  }, [JSON.stringify(filters)])
+  }, [filtersKey])
 
   useEffect(() => {
     refetch()
