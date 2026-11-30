@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
+import { Eye, EyeOff } from "lucide-react"
 import { useAuth } from "../context/AuthContext"
 
 export default function LoginPage() {
@@ -8,6 +9,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [focused, setFocused] = useState(null)
   const [sessionExpiredError, setSessionExpiredError] = useState(null)
 
@@ -95,19 +97,31 @@ export default function LoginPage() {
           >
             <label className="block">
               <span className="block mb-2.5 text-sm font-medium text-ink/75">Contraseña</span>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                onFocus={() => setFocused("password")}
-                onBlur={() => setFocused(null)}
-                placeholder="••••••••"
-                className="w-full px-4 py-3.5 rounded-2xl bg-charcoal-900/60 border border-ink/8
-                  text-ink placeholder-ink/30 outline-none
-                  focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/30 focus:bg-charcoal-900/80
-                  transition-all duration-300 backdrop-blur-sm"
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onFocus={() => setFocused("password")}
+                  onBlur={() => setFocused(null)}
+                  placeholder="••••••••"
+                  autoComplete="current-password"
+                  className="w-full pl-4 pr-12 py-3.5 rounded-2xl bg-charcoal-900/60 border border-ink/8
+                    text-ink placeholder-ink/40 outline-none
+                    focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/30 focus:bg-charcoal-900/80
+                    transition-all duration-300 backdrop-blur-sm"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-0 right-1.5 my-auto size-10 flex items-center justify-center rounded-xl text-ink/50 hover:text-ink hover:bg-ink/5 transition-colors"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </label>
           </motion.div>
 
