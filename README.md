@@ -1,39 +1,49 @@
 # GB Soluciones - Admin Panel 🚀
 
-Panel de administración moderno, responsivo y orientado a Mobile-First para la gestión integral de leads, conversaciones y proyectos de GB Soluciones Digitales.
+Panel de administración Mobile-First e instalable (PWA) para gestionar el día a día de GB Soluciones Digitales: leads y conversaciones, clientes, proyectos, presupuestos, tareas y la contabilidad de la empresa.
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-Este proyecto está construido con una arquitectura moderna de Single Page Application (SPA) enfocada en el rendimiento y la fluidez de la interfaz:
-
-* **Core:** [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)
-* **Enrutamiento:** [React Router v6](https://reactrouter.com/)
-* **Estilos:** [Tailwind CSS](https://tailwindcss.com/)
+* **Core:** [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+* **Enrutamiento:** [React Router v7](https://reactrouter.com/)
+* **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/)
 * **Animaciones:** [Framer Motion](https://www.framer.com/motion/)
 * **Iconografía:** [Lucide React](https://lucide.dev/)
-* **Gestión de Estado:** Context API
-* **Data Fetching:** Axios
+* **Estado:** Context API (sesión y tema)
+* **Data Fetching:** `fetch` nativo, centralizado en `src/services/api.js`
+* **PWA:** `vite-plugin-pwa` + Workbox, con service worker propio (`src/sw.js`) para notificaciones push
 
 ---
 
-## ✨ Características Principales
+## ✨ Secciones
 
-* **Diseño Mobile-First:** Interfaz adaptativa con un patrón *Master-Detail* para una experiencia fluida tanto en escritorio como en dispositivos móviles.
-* **Sidebar Inteligente:** Navegación colapsable animada con Framer Motion que optimiza el espacio de trabajo.
-* **Gestión de Leads Estructurada:** Panel de detalles de conversación con extracción de contactos (nombre, email, teléfono) y validación de estados.
-* **Modo Oscuro Nativo:** Interfaz diseñada bajo un esquema *Dark Theme* con efectos *glassmorphism*.
-* **Protección de Rutas:** Sistema de autenticación con JWT integrado.
+| Sección | Ruta | Qué hace |
+|---------|------|----------|
+| **Inicio** | `/` | Resumen del día: tareas para hoy, conversaciones por atender, presupuestos y trabajos en curso |
+| **Tablero** | `/tablero` | Kanban de tareas (por hacer, en curso, hecho) |
+| **Calendario** | `/calendario` | Vista semanal y mensual de tareas con fecha y hora |
+| **Conversaciones** | `/conversaciones` | Leads del bot (web y WhatsApp) con contactos extraídos y estados |
+| **Clientes** | `/clientes` | Alta, edición y detalle de clientes |
+| **Proyectos** | `/proyectos` | Gestión de proyectos propios y de clientes |
+| **Presupuestos** | `/presupuestos` | Presupuestos con ítems, estados, duplicado y descarga en PDF |
+| **Finanzas** | `/finanzas` | Ingresos y gastos por mes, con totales y balance por moneda (ARS y USD por separado) |
+
+### Otras características
+
+* **Mobile-First:** sidebar colapsable en escritorio y menú lateral en el celular.
+* **Modo claro y oscuro:** se cambia desde el sidebar y se recuerda entre sesiones.
+* **PWA con notificaciones push:** se instala en el celular y avisa de nuevas conversaciones (en iPhone hay que agregarla a la pantalla de inicio).
+* **Protección de rutas:** autenticación con JWT; si la sesión vence, vuelve al login.
 
 ---
 
 ## ⚙️ Requisitos Previos
 
-Asegúrate de tener instalado en tu entorno local:
-
 * [Node.js](https://nodejs.org/)
 * npm
+* El backend del admin corriendo (ver `backend_gb_soluciones_digitales`)
 
 ---
 
@@ -50,18 +60,28 @@ Asegúrate de tener instalado en tu entorno local:
     npm install
     ```
 
-3.  **Variables de Entorno:**
-    Crea un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example` y configura la URL del backend:
+3.  **Variables de entorno:**
+    Crea un archivo `.env` tomando como referencia `.env.example`. La URL es la raíz del backend, sin `/api` (el prefijo ya lo agregan los servicios):
     ```env
-    VITE_API_URL=http://localhost:8000/api
-    # VITE_API_URL=[https://tu-backend-en-railway.app/api](https://tu-backend-en-railway.app/api)
+    VITE_API_URL=http://localhost:8001
     ```
 
-4.  **Ejecutar en entorno de desarrollo:**
+4.  **Ejecutar en desarrollo:**
     ```bash
     npm run dev
     ```
-    El panel estará disponible en `http://localhost:5173`.
+    El panel queda disponible en `http://localhost:5173`.
+
+### Scripts
+
+| Comando | Descripción |
+|---------|-------------|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción (genera también el service worker) |
+| `npm run preview` | Sirve el build localmente |
+| `npm run lint` | ESLint |
+
+> El service worker y la instalación como PWA solo funcionan en el build (`npm run build` + `npm run preview`), no en `npm run dev`.
 
 ---
 
@@ -70,25 +90,31 @@ Asegúrate de tener instalado en tu entorno local:
 ```text
 src/
 ├── components/
-│   ├── layout/         # Componentes estructurales (AppShell, Sidebar)
-│   ├── dashboard/      # Tarjetas de estadísticas e indicadores
-│   └── conversations/  # Vistas de lista, detalle y filtros (ContactsList)
-├── context/            # Contextos globales (AuthContext)
-├── hooks/              # Custom hooks (useConversations, useStats)
-├── pages/              # Vistas principales enlazadas al enrutador
-├── services/           # Lógica de peticiones HTTP (Axios)
-└── App.jsx             # Configuración de rutas y providers
+│   ├── layout/         # AppShell, Sidebar, PushToggle
+│   ├── ui/             # Button, Card, Modal, Input, Select, Toast, ThemeToggle...
+│   ├── conversations/  # Lista, detalle y filtros de conversaciones
+│   ├── clients/        # Lista, detalle y modal de clientes
+│   ├── projects/       # Grilla, tarjeta y modal de proyectos
+│   ├── quotes/         # Modal de presupuestos
+│   ├── tasks/          # Tarjeta, modal y grilla semanal de tareas
+│   └── finance/        # Modal de ingresos y gastos
+├── context/            # AuthContext, ThemeContext
+├── hooks/              # useConversations, useClients, useProjects, useQuotes, useTasks, useTransactions, usePush...
+├── pages/              # Una página por sección, enlazadas en App.jsx
+├── services/           # Llamadas HTTP al backend (un servicio por recurso)
+├── utils/              # Constantes, formateadores y helpers de calendario
+├── sw.js               # Service worker (precache y notificaciones push)
+└── App.jsx             # Rutas protegidas
 ```
 
 ---
 
 ## 🛣️ Roadmap Próximo
 
-- [ ] Integración de Socket.io-client para recepción de mensajes de WhatsApp en tiempo real.
-
-- [ ] Creación de la vista completa para la Gestión de Proyectos (CRUD).
-
-- [ ] Implementación de Lazy Loading (Code Splitting) en las rutas principales para optimizar el bundle inicial.
+- [ ] Recepción de mensajes de WhatsApp en tiempo real.
+- [ ] Gráficos y reportes en Finanzas (por categoría y por año).
+- [ ] Vincular movimientos de Finanzas con clientes, proyectos y presupuestos.
+- [ ] Lazy Loading (code splitting) en las rutas para reducir el bundle inicial.
 
 ---
 
