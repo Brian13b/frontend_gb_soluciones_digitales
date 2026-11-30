@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { LayoutDashboard, MessagesSquare, Users, FolderKanban, FileText, KanbanSquare, CalendarDays, LogOut, ChevronLeft, ChevronRight } from "lucide-react"
+import { LayoutDashboard, MessagesSquare, Users, FolderKanban, FileText, KanbanSquare, CalendarDays, Wallet, LogOut, ChevronLeft, ChevronRight } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import PushToggle from "./PushToggle"
 import ThemeToggle from "../ui/ThemeToggle"
@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: "Clientes", path: "/clientes", icon: Users },
   { label: "Proyectos", path: "/proyectos", icon: FolderKanban },
   { label: "Presupuestos", path: "/presupuestos", icon: FileText },
+  { label: "Finanzas", path: "/finanzas", icon: Wallet },
 ]
 
 const sidebarVariants = {
@@ -31,7 +32,7 @@ const navItemVariants = {
 }
 
 export default function Sidebar() {
-  const { user, logout } = useAuth()
+  const { logout } = useAuth()
   const [isCollapsed, setIsCollapsed] = useState(false)
 
   return (
@@ -140,56 +141,30 @@ export default function Sidebar() {
         ))}
       </motion.nav>
 
-      <div className={`px-3 pb-1 ${isCollapsed ? "flex justify-center" : ""}`}>
-        <ThemeToggle showLabel={!isCollapsed} className={isCollapsed ? "" : "w-full justify-start px-4 py-2.5"} />
+      <div className="px-3 pb-1">
+        <ThemeToggle
+          showLabel={!isCollapsed}
+          className={`w-full !rounded-2xl !p-0 py-2.5 text-sm font-medium text-ink/50 hover:text-ink/80 hover:bg-ink/[0.05] ${
+            isCollapsed ? "justify-center" : "justify-start gap-3 px-4"
+          }`}
+        />
       </div>
       <PushToggle collapsed={isCollapsed} />
 
-      {/* Perfil de Usuario */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 25, delay: 0.3 }}
-        className="p-4 border-t border-ink/[0.06] bg-charcoal-900/20"
-      >
-        <motion.div
-          whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.08)" }}
-          className={`flex items-center ${isCollapsed ? "justify-center px-0 flex-col gap-4" : "gap-3 px-3"} py-3 rounded-xl transition-colors duration-200 group`}
+      {/* Cerrar sesión */}
+      <div className="px-3 pb-4 pt-3 border-t border-ink/[0.06]">
+        <button
+          type="button"
+          onClick={logout}
+          title="Cerrar sesión"
+          className={`w-full flex items-center ${
+            isCollapsed ? "justify-center" : "gap-3 px-4"
+          } py-2.5 rounded-2xl text-sm font-medium text-ink/50 hover:text-red-400 hover:bg-red-500/10 transition-colors`}
         >
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            className="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-gb-400 to-gb-600 flex items-center justify-center text-xs font-bold text-white shadow-glow"
-          >
-            {user?.email?.[0]?.toUpperCase() || "U"}
-          </motion.div>
-          
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.div
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                className="flex-1 min-w-0 overflow-hidden whitespace-nowrap"
-              >
-                <p className="text-xs font-medium text-ink/80 truncate">{user?.email}</p>
-                <p className="text-[10px] text-ink/45 truncate">En línea</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <motion.button
-            whileHover={{ scale: 1.15, color: "#ff6b6b" }}
-            whileTap={{ scale: 0.9 }}
-            onClick={logout}
-            title="Cerrar sesión"
-            className={`text-ink/45 hover:text-red-400 transition-all ${
-              isCollapsed ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-            }`}
-          >
-            <LogOut size={16} />
-          </motion.button>
-        </motion.div>
-      </motion.div>
+          <LogOut size={18} className="shrink-0" />
+          {!isCollapsed && <span className="whitespace-nowrap">Cerrar sesión</span>}
+        </button>
+      </div>
     </motion.aside>
   )
 }

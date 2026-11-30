@@ -7,6 +7,7 @@ import ClientsPage from "./pages/ClientsPage"
 import ProjectsPage from "./pages/ProjectsPage"
 import QuotesPage from "./pages/QuotesPage"
 import BoardPage from "./pages/BoardPage"
+import FinancePage from "./pages/FinancePage"
 import CalendarPage from "./pages/CalendarPage"
 import NotFoundPage from "./pages/NotFoundPage"
 import ProtectedRoute from "./components/ProtectedRoute"
@@ -19,6 +20,7 @@ const PROTECTED_ROUTES = [
   { path: "/calendario", element: <CalendarPage /> },
   { path: "/proyectos", element: <ProjectsPage /> },
   { path: "/presupuestos", element: <QuotesPage /> },
+  { path: "/finanzas", element: <FinancePage /> },
 ]
 
 export default function App() {
