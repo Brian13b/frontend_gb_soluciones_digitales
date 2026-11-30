@@ -31,7 +31,7 @@ export default function AppShell({ children }) {
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         className="fixed inset-y-0 left-0 z-50 md:hidden"
       >
-        <Sidebar />
+        <Sidebar mobile />
       </motion.div>
 
       <main className="flex-1 flex flex-col min-w-0 min-h-0">

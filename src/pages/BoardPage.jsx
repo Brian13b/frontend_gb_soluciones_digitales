@@ -21,7 +21,21 @@ export default function BoardPage() {
 
   const projectById = useMemo(() => new Map(projects.map((p) => [String(p.id), p])), [projects])
   const visible = tasks.filter((t) => !projectFilter || String(t.project_id) === projectFilter)
-  const byColumn = (id) => visible.filter((t) => t.status === id).sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+  // "Por hacer": cronológico por fecha y hora; sin fecha al final (respeta position entre ellas)
+  const byPosition = (a, b) => (a.position ?? 0) - (b.position ?? 0)
+  const byWhen = (a, b) => {
+    if (!a.due_date !== !b.due_date) return a.due_date ? -1 : 1
+    if (a.due_date !== b.due_date) return (a.due_date || "") < (b.due_date || "") ? -1 : 1
+    const ta = a.start_time ? a.start_time.slice(0, 5) : null
+    const tb = b.start_time ? b.start_time.slice(0, 5) : null
+    if (ta !== tb) {
+      if (!ta) return 1 // sin hora después de las que tienen hora
+      if (!tb) return -1
+      return ta < tb ? -1 : 1
+    }
+    return byPosition(a, b)
+  }
+  const byColumn = (id) => visible.filter((t) => t.status === id).sort(id === "todo" ? byWhen : byPosition)
 
   const save = (data) => {
     if (editing.task) {

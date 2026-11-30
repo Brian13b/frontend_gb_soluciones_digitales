@@ -130,7 +130,7 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="px-5 md:px-10 py-8 md:py-10 max-w-6xl">
+      <div className="px-5 md:px-10 py-8 md:py-10">
         <header className="mb-8 md:mb-10">
           <h1 className="text-2xl font-bold text-ink tracking-tight">{today()}</h1>
           {!loading && summary.length > 0 && (
