@@ -63,8 +63,10 @@ export default function TaskModal({ open, onClose, task, defaults, projects, onS
             {Object.entries(TASK_PRIORITIES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </Select>
         </div>
-        <div className="grid grid-cols-3 gap-3">
-          <Input label="Fecha" type="date" value={form.due_date} onChange={set("due_date")} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="col-span-2 sm:col-span-1 min-w-0">
+            <Input label="Fecha" type="date" value={form.due_date} onChange={set("due_date")} />
+          </div>
           <Input label="Hora" type="time" step="900" value={form.start_time} onChange={set("start_time")} disabled={!hasDate} />
           <Select label="Duración" value={form.duration_minutes} onChange={set("duration_minutes")} disabled={!hasDate || !form.start_time}>
             {DURATIONS.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}

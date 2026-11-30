@@ -74,7 +74,7 @@ export default function BoardPage() {
         <TasksError message={error} onRetry={reload} onDismiss={dismissError} />
 
         <div className="flex-1 min-h-0 overflow-x-auto px-5 md:px-8 py-5 snap-x snap-mandatory md:snap-none">
-          <div className="grid grid-flow-col auto-cols-[85%] sm:auto-cols-[20rem] md:auto-cols-fr gap-4 h-full min-w-min">
+          <div className="grid grid-flow-col auto-cols-[85vw] sm:auto-cols-[20rem] md:auto-cols-fr gap-4 h-full min-w-min">
             {TASK_COLUMNS.map((col) => {
               const items = byColumn(col.id)
               return (
