@@ -96,7 +96,7 @@ export default function QuotesPage() {
               description="Creá el primero y descargalo en PDF para enviarlo al cliente."
             />
           ) : (
-            <div className="grid gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {quotes.map((q) => {
                 const st = QUOTE_STATUSES[q.status] || QUOTE_STATUSES.borrador
                 return (

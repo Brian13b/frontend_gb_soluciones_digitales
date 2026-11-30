@@ -352,7 +352,7 @@ export default function ProjectModal({ isOpen, onClose, projectId = null, onSucc
                       className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-ink/10 text-ink placeholder-ink/40 outline-none focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/20 transition-all resize-none disabled:opacity-50"
                     />
                   </label>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Select label="Estado" value={formData.status} onChange={(e) => handleStatusChange(e.target.value)} disabled={saving}>
                       {Object.entries(PROJECT_STATUSES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                     </Select>
@@ -365,7 +365,7 @@ export default function ProjectModal({ isOpen, onClose, projectId = null, onSucc
                       <option value="otro">Otro</option>
                     </Select>
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-4 items-start">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                     <Select label="Cliente" {...field("client_id")}>
                       <option value="">Sin cliente</option>
                       {clients.map((c) => <option key={c.id} value={c.id}>{c.name}{c.company_name ? ` · ${c.company_name}` : ""}</option>)}
@@ -387,7 +387,7 @@ export default function ProjectModal({ isOpen, onClose, projectId = null, onSucc
                     placeholder="React, FastAPI, PostgreSQL…"
                     disabled={saving}
                   />
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Input label="Fecha de inicio" type="date" {...field("started_at")} />
                     <Input label="Fecha de finalización" type="date" {...field("finished_at")} />
                   </div>
@@ -416,7 +416,7 @@ export default function ProjectModal({ isOpen, onClose, projectId = null, onSucc
                   </div>
                   <Input label="URL de la demo" {...field("demo_url")} placeholder="https://demo.ejemplo.com" />
                   <Input label="URL del repositorio" {...field("repo_url")} placeholder="https://github.com/usuario/proyecto" />
-                  <div className="grid sm:grid-cols-2 gap-4 items-start">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                     <Input label="Orden en el portfolio" type="number" {...field("display_order")} placeholder="0" />
                   </div>
                   <div className="space-y-3 pt-1">

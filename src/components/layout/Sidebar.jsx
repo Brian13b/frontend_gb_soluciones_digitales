@@ -65,7 +65,9 @@ export default function Sidebar({ mobile = false }) {
     <motion.aside
       initial={false}
       animate={{ width: isCollapsed ? 80 : 256 }}
-      className="shrink-0 h-screen sticky top-0 flex flex-col border-r border-ink/[0.08] bg-charcoal-900 relative z-20"
+      className={`shrink-0 h-dvh sticky top-0 flex flex-col border-r border-ink/[0.08] bg-charcoal-900 relative z-20 ${
+        mobile ? "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]" : ""
+      }`}
     >
       {/* Botón para Colapsar/Expandir */}
       <button

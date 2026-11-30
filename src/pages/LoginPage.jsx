@@ -28,7 +28,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-charcoal-950 px-4 sm:px-6 relative overflow-hidden">
+    <div className="min-h-dvh flex items-center justify-center bg-charcoal-950 px-4 sm:px-6 relative overflow-hidden">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
