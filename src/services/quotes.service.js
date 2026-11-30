@@ -21,6 +21,16 @@ export const quotesService = {
     return api.post(`/api/quotes/${id}/duplicate`)
   },
 
+  /** Registra el cobro de un hito: crea el ingreso en Finanzas. Devuelve el presupuesto actualizado. */
+  collectMilestone(id, milestoneId) {
+    return api.post(`/api/quotes/${id}/milestones/${milestoneId}/collect`)
+  },
+
+  /** Deshace el cobro de un hito (elimina el ingreso generado). */
+  uncollectMilestone(id, milestoneId) {
+    return api.delete(`/api/quotes/${id}/milestones/${milestoneId}/collect`)
+  },
+
   delete(id) {
     return api.delete(`/api/quotes/${id}`)
   },

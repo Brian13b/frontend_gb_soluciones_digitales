@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { LayoutDashboard, MessagesSquare, Users, FolderKanban, FileText, KanbanSquare, CalendarDays, Wallet, LogOut, ChevronLeft, ChevronRight } from "lucide-react"
+import { LayoutDashboard, MessagesSquare, Users, FolderKanban, FileText, KanbanSquare, CalendarDays, Wallet, LogOut, ChevronLeft, ChevronRight, Sun, Moon } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
+import { useTheme } from "../../context/ThemeContext"
 import PushToggle from "./PushToggle"
-import ThemeToggle from "../ui/ThemeToggle"
 
 const NAV_ITEMS = [
   { label: "Inicio", path: "/", icon: LayoutDashboard },
@@ -31,9 +31,35 @@ const navItemVariants = {
   visible: { opacity: 1, x: 0 },
 }
 
-export default function Sidebar() {
+const COLLAPSED_KEY = "gb-sidebar-collapsed"
+
+function readCollapsed() {
+  try {
+    return localStorage.getItem(COLLAPSED_KEY) === "1"
+  } catch {
+    return false
+  }
+}
+
+export default function Sidebar({ mobile = false }) {
   const { logout } = useAuth()
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const { theme, toggle: toggleTheme } = useTheme()
+  const isDark = theme === "dark"
+  const ThemeIcon = isDark ? Sun : Moon
+  const themeLabel = isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+  const [collapsedPref, setCollapsedPref] = useState(readCollapsed)
+  // El drawer móvil siempre va expandido
+  const isCollapsed = mobile ? false : collapsedPref
+
+  const toggleCollapsed = () => {
+    const next = !collapsedPref
+    setCollapsedPref(next)
+    try {
+      localStorage.setItem(COLLAPSED_KEY, next ? "1" : "0")
+    } catch {
+      /* sin storage: solo vive en memoria */
+    }
+  }
 
   return (
     <motion.aside
@@ -43,8 +69,8 @@ export default function Sidebar() {
     >
       {/* Botón para Colapsar/Expandir */}
       <button
-        onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3 top-8 bg-charcoal-800 border border-ink/[0.08] rounded-full p-1 text-ink/50 hover:text-ink transition-colors z-50 shadow-lg"
+        onClick={toggleCollapsed}
+        className={`${mobile ? "hidden" : ""} absolute -right-3 top-8 bg-charcoal-800 border border-ink/[0.08] rounded-full p-1 text-ink/50 hover:text-ink transition-colors z-50 shadow-lg`}
       >
         {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </button>
@@ -142,12 +168,25 @@ export default function Sidebar() {
       </motion.nav>
 
       <div className="px-3 pb-1">
-        <ThemeToggle
-          showLabel={!isCollapsed}
-          className={`w-full !rounded-2xl !p-0 py-2.5 text-sm font-medium text-ink/50 hover:text-ink/80 hover:bg-ink/[0.05] ${
-            isCollapsed ? "justify-center" : "justify-start gap-3 px-4"
-          }`}
-        />
+        <button
+          type="button"
+          onClick={toggleTheme}
+          title={themeLabel}
+          aria-label={themeLabel}
+          className={`relative w-full flex items-center ${
+            isCollapsed ? "justify-center px-0" : "gap-3 px-4"
+          } py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group overflow-hidden text-ink/50 hover:text-ink/80`}
+        >
+          <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/[0.05] rounded-2xl transition-colors duration-300" />
+          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} className="relative z-10 shrink-0">
+            <ThemeIcon size={18} className="text-ink/50 group-hover:text-ink/80 transition-colors duration-200" />
+          </motion.div>
+          {!isCollapsed && (
+            <span className="relative z-10 font-medium overflow-hidden whitespace-nowrap ml-3">
+              {isDark ? "Modo claro" : "Modo oscuro"}
+            </span>
+          )}
+        </button>
       </div>
       <PushToggle collapsed={isCollapsed} />
 

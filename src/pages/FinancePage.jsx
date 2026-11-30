@@ -128,7 +128,7 @@ export default function FinancePage() {
           ) : error ? (
             <EmptyState icon={Wallet} title="No se pudieron cargar los movimientos" description={error} />
           ) : (
-            <div className="max-w-4xl space-y-5">
+            <div className="space-y-5">
               {totals.length > 0 && (
                 <div className="grid gap-3">
                   {totals.map(([cur, v]) => {
