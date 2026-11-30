@@ -6,7 +6,7 @@ const STATUS_COLORS = {
   activo: { label: "Activo", color: "text-green-300", bg: "bg-green-500/20", ring: "ring-green-500/30" },
 }
 
-export default function ClientItem({ client, active, onClick, onDelete }) {
+export default function ClientItem({ client, active, onClick }) {
   const status = STATUS_COLORS[client.status] || STATUS_COLORS.lead
   const notesPreview = client.notes ? "Hay notas" : "Sin notas"
 
@@ -19,11 +19,11 @@ export default function ClientItem({ client, active, onClick, onDelete }) {
       className={`w-full text-left p-4 rounded-lg border flex flex-col gap-3 transition-colors duration-200 ${
         active
           ? "bg-gb-500/10 border-gb-500/40 ring-1 ring-gb-500/30"
-          : "bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/[0.12]"
+          : "bg-ink/[0.02] border-ink/[0.06] hover:bg-ink/[0.05] hover:border-ink/[0.12]"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="text-sm font-semibold text-white/90 truncate">
+        <span className="text-sm font-semibold text-ink/90 truncate">
           {client.name}
         </span>
         <Badge color={status.color} bg={status.bg} ring={status.ring}>
@@ -31,7 +31,7 @@ export default function ClientItem({ client, active, onClick, onDelete }) {
         </Badge>
       </div>
 
-      <p className="text-xs text-white/40 truncate">
+      <p className="text-xs text-ink/40 truncate">
         {notesPreview}
       </p>
     </motion.button>

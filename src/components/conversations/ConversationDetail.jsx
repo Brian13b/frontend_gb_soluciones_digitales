@@ -1,8 +1,7 @@
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import MessageBubble from "./MessageBubble"
-import Card from "../ui/Card"
 import Button from "../ui/Button"
 import Badge from "../ui/Badge"
 import Spinner from "../ui/Spinner"
@@ -13,32 +12,23 @@ import { ESTADOS } from "../../utils/constants"
 import { formatDateTime } from "../../utils/formatters"
 import ConfirmModal from "../ui/ConfirmModal"
 import { conversationsService } from "../../services/conversations.service"
-import { useAuth } from "../../context/AuthContext"
 
 export default function ConversationDetail({ conversationId, onStatusChanged, onBack }) {
-  const { user } = useAuth()
   const navigate = useNavigate()
   const [conversation, setConversation] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [attempts, setAttempts] = useState([])
-  const [modalOpen, setModalOpen] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [copied, setCopied] = useState(null)
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false)
   const [convertLoading, setConvertLoading] = useState(false)
   const [convertToast, setConvertToast] = useState(null)
   const [toast, setToast] = useState(null)
+  const chatRef = useRef(null)
 
   const load = useCallback(async () => {
     if (!conversationId) return
     setLoading(true)
     try {
-      const [conv, attemptsList] = await Promise.all([
-        conversationsService.getById(conversationId),
-        conversationsService.getContactAttempts(conversationId),
-      ])
-      setConversation(conv)
-      setAttempts(attemptsList)
+      setConversation(await conversationsService.getById(conversationId))
     } finally {
       setLoading(false)
     }
@@ -47,12 +37,6 @@ export default function ConversationDetail({ conversationId, onStatusChanged, on
   useEffect(() => {
     load()
   }, [load])
-
-  const handleCopy = (value, key) => {
-    navigator.clipboard.writeText(value)
-    setCopied(key)
-    setTimeout(() => setCopied(null), 1500)
-  }
 
   const handleStatusUpdate = async (nuevoEstado) => {
     setSaving(true)
@@ -149,6 +133,12 @@ export default function ConversationDetail({ conversationId, onStatusChanged, on
     }
   }
 
+  const messageCount = conversation?.messages?.length ?? 0
+  useEffect(() => {
+    const el = chatRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [conversationId, messageCount])
+
   if (!conversationId) {
     return (
       <div className="h-full flex items-center justify-center">
@@ -169,7 +159,7 @@ export default function ConversationDetail({ conversationId, onStatusChanged, on
     )
   }
 
-  const estadoDefault = { label: "...", color: "text-white", bg: "bg-white/10", ring: "" };
+  const estadoDefault = { label: "...", color: "text-ink", bg: "bg-ink/10", ring: "" };
   const estado = ESTADOS[conversation.estado] || ESTADOS.ABIERTA || estadoDefault;
   const primaryContact = conversation.contacts?.find(c => c.is_primary) || conversation.contacts?.[0]
   
@@ -190,23 +180,23 @@ export default function ConversationDetail({ conversationId, onStatusChanged, on
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
       className="h-full flex flex-col overflow-hidden"
     >
-      <div className="shrink-0 flex items-center justify-between px-4 md:px-8 py-4 md:py-6 border-b border-white/[0.06] bg-charcoal-900/50 backdrop-blur-md sticky top-0 z-10">
+      <div className="shrink-0 flex items-center justify-between px-4 md:px-8 py-4 md:py-6 border-b border-ink/[0.06] bg-charcoal-900/50 backdrop-blur-md sticky top-0 z-10">
         <div className="flex items-center gap-3">
           <button 
             onClick={onBack}
-            className="md:hidden p-2 -ml-2 text-white/50 hover:text-white bg-white/5 rounded-lg"
+            className="md:hidden p-2 -ml-2 text-ink/50 hover:text-ink bg-ink/5 rounded-lg"
           >
             <ChevronLeft size={20} />
           </button>
           
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h2 className="text-base md:text-lg font-bold text-white truncate max-w-[150px] md:max-w-xs">
+              <h2 className="text-base md:text-lg font-bold text-ink truncate max-w-[150px] md:max-w-xs">
                 {displayName}
               </h2>
               <Badge color={estado.color} bg={estado.bg} ring={estado.ring}>{estado.label}</Badge>
             </div>
-            <p className="text-[10px] md:text-xs text-white/35">
+            <p className="text-[10px] md:text-xs text-ink/45">
               {conversation.channel === "whatsapp" ? "WhatsApp" : "Sitio Web"} · {formatDateTime(conversation.created_at)}
             </p>
           </div>
@@ -245,7 +235,7 @@ export default function ConversationDetail({ conversationId, onStatusChanged, on
           <button
             onClick={() => setConfirmDeleteOpen(true)}
             disabled={saving}
-            className="p-2 text-white/30 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors ml-1"
+            className="p-2 text-ink/45 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors ml-1"
             title="Eliminar conversación"
           >
             <Trash2 size={18} />
@@ -253,10 +243,10 @@ export default function ConversationDetail({ conversationId, onStatusChanged, on
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto px-4 md:px-8 py-6 space-y-8 scrollbar-none">
+      <div ref={chatRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 md:px-8 py-6 space-y-8 scrollbar-none">
         {/* Mensajes */}
         <div>
-          <p className="text-xs font-semibold text-white/40 uppercase tracking-wide mb-3">Conversación</p>
+          <p className="text-xs font-semibold text-ink/40 uppercase tracking-wide mb-3">Conversación</p>
           <div className="space-y-5">
             {conversation.messages.map((msg) => (
               <MessageBubble key={msg.id} message={msg} />

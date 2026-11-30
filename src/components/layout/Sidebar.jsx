@@ -1,14 +1,19 @@
 import { useState } from "react"
 import { NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { LayoutDashboard, MessagesSquare, Users, FolderKanban, LogOut, ChevronLeft, ChevronRight } from "lucide-react"
+import { LayoutDashboard, MessagesSquare, Users, FolderKanban, FileText, KanbanSquare, CalendarDays, LogOut, ChevronLeft, ChevronRight } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
+import PushToggle from "./PushToggle"
+import ThemeToggle from "../ui/ThemeToggle"
 
 const NAV_ITEMS = [
   { label: "Inicio", path: "/", icon: LayoutDashboard },
+  { label: "Tablero", path: "/tablero", icon: KanbanSquare },
+  { label: "Calendario", path: "/calendario", icon: CalendarDays },
   { label: "Conversaciones", path: "/conversaciones", icon: MessagesSquare },
   { label: "Clientes", path: "/clientes", icon: Users },
   { label: "Proyectos", path: "/proyectos", icon: FolderKanban },
+  { label: "Presupuestos", path: "/presupuestos", icon: FileText },
 ]
 
 const sidebarVariants = {
@@ -16,7 +21,7 @@ const sidebarVariants = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    transition: { staggerChildren: 0.04, delayChildren: 0.2 },
   },
 }
 
@@ -33,12 +38,12 @@ export default function Sidebar() {
     <motion.aside
       initial={false}
       animate={{ width: isCollapsed ? 80 : 256 }}
-      className="shrink-0 h-screen sticky top-0 flex flex-col border-r border-white/[0.08] bg-charcoal-900/40 backdrop-blur-2xl relative z-20"
+      className="shrink-0 h-screen sticky top-0 flex flex-col border-r border-ink/[0.08] bg-charcoal-900 relative z-20"
     >
       {/* Botón para Colapsar/Expandir */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3 top-8 bg-charcoal-800 border border-white/[0.08] rounded-full p-1 text-white/50 hover:text-white transition-colors z-50 shadow-lg"
+        className="absolute -right-3 top-8 bg-charcoal-800 border border-ink/[0.08] rounded-full p-1 text-ink/50 hover:text-ink transition-colors z-50 shadow-lg"
       >
         {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </button>
@@ -48,7 +53,7 @@ export default function Sidebar() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className={`px-6 pt-6 pb-8 border-b border-white/[0.06] flex items-center ${isCollapsed ? "justify-center px-0" : ""}`}
+        className={`px-6 pt-6 pb-6 border-b border-ink/[0.06] flex items-center ${isCollapsed ? "justify-center px-0" : ""}`}
       >
         <div className="flex items-center gap-3 group cursor-default">
           <div className="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-gb-400 to-gb-600 flex items-center justify-center overflow-hidden">
@@ -62,8 +67,8 @@ export default function Sidebar() {
                 exit={{ opacity: 0, width: 0 }}
                 className="overflow-hidden whitespace-nowrap"
               >
-                <p className="text-sm font-bold text-white leading-tight">GB Soluciones Digitales</p>
-                <p className="text-[11px] text-white/40 mt-0.5">Admin Panel</p>
+                <p className="text-sm font-bold text-ink leading-tight">GB Soluciones Digitales</p>
+                <p className="text-[11px] text-ink/40 mt-0.5">Admin Panel</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -75,7 +80,7 @@ export default function Sidebar() {
         variants={sidebarVariants}
         initial="hidden"
         animate="visible"
-        className="flex-1 px-3 py-4 space-y-2 overflow-y-auto overflow-x-hidden scrollbar-none"
+        className="flex-1 px-3 py-4 space-y-1 overflow-y-auto overflow-x-hidden scrollbar-none"
       >
         {NAV_ITEMS.map((item) => (
           <motion.div key={item.path} variants={navItemVariants}>
@@ -85,8 +90,8 @@ export default function Sidebar() {
               className={({ isActive }) =>
                 `relative flex items-center ${
                   isCollapsed ? "justify-center px-0" : "gap-3 px-4"
-                } py-3 rounded-2xl text-sm font-medium transition-all duration-200 group overflow-hidden ${
-                  isActive ? "text-white" : "text-white/50 hover:text-white/80"
+                } py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group overflow-hidden ${
+                  isActive ? "text-ink" : "text-ink/50 hover:text-ink/80"
                 }`
               }
               title={isCollapsed ? item.label : ""}
@@ -101,7 +106,7 @@ export default function Sidebar() {
                     />
                   )}
                   {!isActive && (
-                    <div className="absolute inset-0 bg-white/0 group-hover:bg-white/[0.05] rounded-2xl transition-colors duration-300" />
+                    <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/[0.05] rounded-2xl transition-colors duration-300" />
                   )}
                   <motion.div
                     whileHover={{ scale: 1.1 }}
@@ -111,7 +116,7 @@ export default function Sidebar() {
                     <item.icon
                       size={18}
                       className={`transition-colors duration-200 ${
-                        isActive ? "text-gb-400" : "text-white/50 group-hover:text-white/80"
+                        isActive ? "text-gb-400" : "text-ink/50 group-hover:text-ink/80"
                       }`}
                     />
                   </motion.div>
@@ -135,12 +140,17 @@ export default function Sidebar() {
         ))}
       </motion.nav>
 
+      <div className={`px-3 pb-1 ${isCollapsed ? "flex justify-center" : ""}`}>
+        <ThemeToggle showLabel={!isCollapsed} className={isCollapsed ? "" : "w-full justify-start px-4 py-2.5"} />
+      </div>
+      <PushToggle collapsed={isCollapsed} />
+
       {/* Perfil de Usuario */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 25, delay: 0.3 }}
-        className="p-4 border-t border-white/[0.06] bg-charcoal-900/20"
+        className="p-4 border-t border-ink/[0.06] bg-charcoal-900/20"
       >
         <motion.div
           whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.08)" }}
@@ -161,8 +171,8 @@ export default function Sidebar() {
                 exit={{ opacity: 0, width: 0 }}
                 className="flex-1 min-w-0 overflow-hidden whitespace-nowrap"
               >
-                <p className="text-xs font-medium text-white/80 truncate">{user?.email}</p>
-                <p className="text-[10px] text-white/30 truncate">En línea</p>
+                <p className="text-xs font-medium text-ink/80 truncate">{user?.email}</p>
+                <p className="text-[10px] text-ink/45 truncate">En línea</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -172,7 +182,7 @@ export default function Sidebar() {
             whileTap={{ scale: 0.9 }}
             onClick={logout}
             title="Cerrar sesión"
-            className={`text-white/30 hover:text-red-400 transition-all ${
+            className={`text-ink/45 hover:text-red-400 transition-all ${
               isCollapsed ? "opacity-100" : "opacity-0 group-hover:opacity-100"
             }`}
           >

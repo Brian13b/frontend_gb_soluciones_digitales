@@ -1,9 +1,11 @@
-import { useState } from "react"
+import { useState, useEffect, useMemo } from "react"
 import AppShell from "../components/layout/AppShell"
 import ProjectGrid from "../components/projects/ProjectGrid"
 import ProjectModal from "../components/projects/ProjectModal"
 import { useProjects } from "../hooks/useProjects"
+import { clientsService } from "../services/clients.service"
 import Button from "../components/ui/Button"
+import PageHeader from "../components/ui/PageHeader"
 import Select from "../components/ui/Select"
 import { Plus } from "lucide-react"
 
@@ -17,6 +19,12 @@ export default function ProjectsPage() {
     status: statusFilter || undefined,
     is_own_project: isOwnProjectFilter,
   })
+
+  const [clients, setClients] = useState([])
+  useEffect(() => {
+    clientsService.list().then(setClients).catch(() => setClients([]))
+  }, [])
+  const clientById = useMemo(() => new Map(clients.map((c) => [c.id, c])), [clients])
 
   const handleOpenCreateModal = () => {
     setSelectedProject(null)
@@ -54,57 +62,52 @@ export default function ProjectsPage() {
   const getOwnProjectButtonColor = () => {
     if (isOwnProjectFilter === true) return "bg-gb-500/20"
     if (isOwnProjectFilter === false) return "bg-blue-500/20"
-    return "bg-white/[0.05]"
+    return "bg-ink/[0.05]"
   }
 
   return (
     <AppShell>
       <div className="flex flex-col h-full min-h-0">
-        <div className="sticky top-0 z-10 px-6 md:px-8 py-6 md:py-8 border-b border-white/[0.06] bg-charcoal-900/50 backdrop-blur-md">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-lg font-bold text-white">Proyectos</h1>
-              <p className="text-xs text-white/35">{projects.length} proyecto(s)</p>
-            </div>
+        <PageHeader
+          title="Proyectos"
+          subtitle={`${projects.length} ${projects.length === 1 ? "proyecto" : "proyectos"}`}
+          actions={
             <Button size="sm" onClick={handleOpenCreateModal}>
               <Plus size={16} />
-              <span className="hidden sm:inline">Nuevo Proyecto</span>
-              <span className="sm:hidden">+</span>
+              <span className="hidden sm:inline">Nuevo proyecto</span>
+              <span className="sm:hidden">Nuevo</span>
             </Button>
-          </div>
-
+          }
+        >
           <div className="flex flex-col sm:flex-row gap-3">
             <Select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Filtrar por estado"
               className="flex-1 sm:flex-initial sm:min-w-[200px]"
             >
               <option value="">Todos los estados</option>
               <option value="idea">Idea</option>
-              <option value="en_desarrollo">En Desarrollo</option>
+              <option value="en_desarrollo">En desarrollo</option>
               <option value="finalizado">Finalizado</option>
               <option value="pausado">Pausado</option>
             </Select>
 
             <button
               onClick={toggleOwnProjectFilter}
-              className={`
-                px-4 py-3 rounded-xl text-xs font-medium transition-all duration-200
-                border border-white/10
-                ${getOwnProjectButtonColor()}
-                text-white/90 hover:border-white/20
-              `}
+              className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors border border-ink/10 text-ink hover:border-ink/25 ${getOwnProjectButtonColor()}`}
             >
               {getOwnProjectButtonLabel()}
             </button>
           </div>
-        </div>
+        </PageHeader>
 
-        <div className="flex-1 overflow-y-auto px-6 md:px-8 py-6 md:py-8">
+        <div className="flex-1 overflow-y-auto px-5 md:px-8 py-5 md:py-6">
           <ProjectGrid
             projects={projects}
             loading={loading}
             onCardClick={handleOpenEditModal}
+            clientById={clientById}
           />
         </div>
       </div>

@@ -5,18 +5,13 @@ import { ESTADOS } from "../../utils/constants"
 import { formatDate } from "../../utils/formatters"
 
 
-const VALIDATION_COLORS = {
-  VERIFIED: { color: "text-emerald-400", label: "Verificado" },
-  PENDING: { color: "text-yellow-400", label: "Pendiente" },
-}
 
 export default function ConversationItem({ conversation, active, onClick, onStatusChange }) {
-  const estadoDefault = { label: "...", color: "text-white", bg: "bg-white/10", ring: "" };
+  const estadoDefault = { label: "...", color: "text-ink", bg: "bg-ink/10", ring: "" };
   const estado = ESTADOS[conversation.estado] || ESTADOS.ABIERTA || estadoDefault;
   const ChannelIcon = conversation.channel === "whatsapp" ? MessageCircle : Globe
 
   const primaryContact = conversation.contacts?.find(c => c.is_primary) || conversation.contacts?.[0]
-  const validationState = primaryContact ? VALIDATION_COLORS[primaryContact.validation_status] : null
   
   const displayName = primaryContact?.name || "Sin nombre"
   const hasPhone = !!primaryContact?.phone
@@ -49,7 +44,7 @@ export default function ConversationItem({ conversation, active, onClick, onStat
       className={`w-full text-left p-4 rounded-xl border flex flex-col gap-3 transition-colors duration-200 ${
         active
           ? "bg-gb-500/10 border-gb-500/30"
-          : "bg-white/[0.02] border-white/[0.05] hover:bg-white/[0.04] hover:border-white/10"
+          : "bg-ink/[0.02] border-ink/[0.05] hover:bg-ink/[0.04] hover:border-ink/10"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -57,7 +52,7 @@ export default function ConversationItem({ conversation, active, onClick, onStat
           <div className={`p-1.5 rounded-md ${conversation.channel === 'whatsapp' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-blue-500/20 text-blue-400'}`}>
             <ChannelIcon size={14} className="shrink-0" />
           </div>
-          <span className="text-sm font-semibold text-white/90 truncate">
+          <span className="text-sm font-semibold text-ink/90 truncate">
             {displayName}
           </span>
         </div>
@@ -66,7 +61,7 @@ export default function ConversationItem({ conversation, active, onClick, onStat
         </Badge>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-white/35 px-1">
+      <div className="flex items-center justify-between text-xs text-ink/45 px-1">
         <span>{conversation.message_count} mensajes</span>
         <span>{formatDate(conversation.created_at)}</span>
       </div>
@@ -77,8 +72,8 @@ export default function ConversationItem({ conversation, active, onClick, onStat
           disabled={!actionLink}
           className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium border transition-colors ${
             actionLink 
-              ? "bg-white/[0.03] border-white/10 text-white/80 hover:bg-white/10 hover:text-white" 
-              : "bg-transparent border-white/[0.02] text-white/20 cursor-not-allowed"
+              ? "bg-ink/[0.03] border-ink/10 text-ink/80 hover:bg-ink/10 hover:text-ink" 
+              : "bg-transparent border-ink/[0.02] text-ink/20 cursor-not-allowed"
           }`}
         >
           {actionText}
@@ -87,7 +82,7 @@ export default function ConversationItem({ conversation, active, onClick, onStat
         
         <button
           onClick={handleResolveClick}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium bg-charcoal-800 border border-white/5 text-white/60 hover:bg-emerald-500/20 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium bg-charcoal-800 border border-ink/5 text-ink/60 hover:bg-emerald-500/20 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors"
         >
           <CheckCircle2 size={12} />
           {actionLink ? "Marcar resuelto" : "Finalizar"}

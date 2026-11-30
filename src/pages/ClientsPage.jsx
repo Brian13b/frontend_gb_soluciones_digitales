@@ -27,13 +27,13 @@ export default function ClientsPage() {
       <div className="flex h-full min-h-0 relative overflow-hidden">
         <div
           className={`
-            w-full md:w-[380px] shrink-0 border-r border-white/[0.06] flex-col h-full bg-charcoal-950 md:bg-transparent
+            w-full md:w-[380px] shrink-0 border-r border-ink/[0.06] flex-col h-full bg-charcoal-950 md:bg-transparent
             ${selectedId ? "hidden md:flex" : "flex"}
           `}
         >
-          <div className="px-6 pt-8 pb-4">
-            <h1 className="text-lg font-bold text-white mb-1">Clientes</h1>
-            <p className="text-xs text-white/35 mb-5">{clients.length} en total</p>
+          <div className="px-6 pt-7 pb-4">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-ink">Clientes</h1>
+            <p className="text-sm text-ink/50 mt-0.5 mb-5">{clients.length} en total</p>
             <Button
               size="sm"
               onClick={() => setClientModalOpen(true)}
@@ -48,8 +48,8 @@ export default function ClientsPage() {
                 className={`
                   flex-1 px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200
                   ${tab === "lead"
-                    ? "bg-gb-500/20 border border-gb-500/30 text-white"
-                    : "bg-white/[0.05] border border-white/[0.08] text-white/60 hover:text-white/80"
+                    ? "bg-gb-500/20 border border-gb-500/30 text-ink"
+                    : "bg-ink/[0.05] border border-ink/[0.08] text-ink/60 hover:text-ink/80"
                   }
                 `}
               >
@@ -60,8 +60,8 @@ export default function ClientsPage() {
                 className={`
                   flex-1 px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200
                   ${tab === "activo"
-                    ? "bg-gb-500/20 border border-gb-500/30 text-white"
-                    : "bg-white/[0.05] border border-white/[0.08] text-white/60 hover:text-white/80"
+                    ? "bg-gb-500/20 border border-gb-500/30 text-ink"
+                    : "bg-ink/[0.05] border border-ink/[0.08] text-ink/60 hover:text-ink/80"
                   }
                 `}
               >

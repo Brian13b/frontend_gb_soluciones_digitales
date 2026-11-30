@@ -20,7 +20,7 @@ export default function ConfirmModal({
         exit={{ opacity: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <p className="text-white/80 text-sm mb-6">{message}</p>
+        <p className="text-ink/80 text-sm mb-6">{message}</p>
         <div className="flex gap-3 justify-end">
           <Button
             variant="secondary"

@@ -102,14 +102,14 @@ export default function ClientModal({ isOpen, onClose, onSuccess }) {
           />
 
           <label className="block">
-            <span className="block mb-2 text-sm font-medium text-white/70">Notas (opcional)</span>
+            <span className="block mb-2 text-sm font-medium text-ink/70">Notas (opcional)</span>
             <textarea
               value={formData.notes}
               onChange={(e) => handleFieldChange("notes", e.target.value)}
               rows={3}
               placeholder="Agrega notas sobre este cliente..."
               disabled={saving}
-              className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-white/10 text-white placeholder-white/30 outline-none focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/20 transition-all duration-200 resize-none disabled:opacity-50 disabled:pointer-events-none"
+              className="w-full px-4 py-3 rounded-xl bg-charcoal-900/80 border border-ink/10 text-ink placeholder-ink/30 outline-none focus:border-gb-500/60 focus:ring-2 focus:ring-gb-500/20 transition-all duration-200 resize-none disabled:opacity-50 disabled:pointer-events-none"
             />
           </label>
 

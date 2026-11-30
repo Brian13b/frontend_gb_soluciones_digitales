@@ -20,11 +20,11 @@ export default function Modal({ open, onClose, title, children, maxWidth = "max-
             className={`glass-strong w-full ${maxWidth} max-h-[85vh] rounded-2xl shadow-soft overflow-hidden flex flex-col`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 flex items-center justify-between px-6 py-5 border-b border-white/[0.06]">
-              <h3 className="text-base font-semibold text-white">{title}</h3>
+            <div className="shrink-0 flex items-center justify-between px-6 py-5 border-b border-ink/[0.06]">
+              <h3 className="text-base font-semibold text-ink">{title}</h3>
               <button
                 onClick={onClose}
-                className="text-white/40 hover:text-white/80 transition-colors"
+                className="text-ink/40 hover:text-ink/80 transition-colors"
               >
                 <X size={18} />
               </button>

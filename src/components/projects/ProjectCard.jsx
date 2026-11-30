@@ -1,16 +1,10 @@
 import { motion } from "framer-motion"
 import { Star, FolderKanban } from "lucide-react"
 import Badge from "../ui/Badge"
+import { PROJECT_STATUSES } from "../../utils/constants"
 
-const STATUS_COLORS = {
-  idea: { label: "Idea", color: "text-gray-300", bg: "bg-gray-500/20" },
-  en_desarrollo: { label: "Desarrollo", color: "text-blue-300", bg: "bg-blue-500/20" },
-  finalizado: { label: "Finalizado", color: "text-green-300", bg: "bg-green-500/20" },
-  pausado: { label: "Pausado", color: "text-yellow-300", bg: "bg-yellow-500/20" },
-}
-
-export default function ProjectCard({ project, onClick }) {
-  const status = STATUS_COLORS[project.status] || STATUS_COLORS.idea
+export default function ProjectCard({ project, client, onClick }) {
+  const status = PROJECT_STATUSES[project.status] || PROJECT_STATUSES.idea
 
   return (
     <motion.button
@@ -19,7 +13,7 @@ export default function ProjectCard({ project, onClick }) {
       whileTap={{ scale: 0.98 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
       type="button"
-      className="group w-full text-left rounded-lg border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/[0.12] border overflow-hidden transition-all duration-200"
+      className="group w-full text-left rounded-lg border-ink/[0.08] bg-ink/[0.02] hover:bg-ink/[0.05] hover:border-ink/[0.14] border overflow-hidden shadow-soft transition-all duration-200"
     >
       <div className="relative h-40 bg-gradient-to-br from-gb-600/20 to-gb-800/20 overflow-hidden">
         {project.thumbnail_url ? (
@@ -31,23 +25,24 @@ export default function ProjectCard({ project, onClick }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <FolderKanban size={32} className="text-white/20" />
+            <FolderKanban size={32} className="text-ink/20" />
           </div>
         )}
 
         {project.is_featured && (
           <div className="absolute top-2 right-2 bg-yellow-500/80 p-1 rounded">
-            <Star size={14} className="text-white fill-white" />
+            <Star size={14} className="text-ink fill-ink" />
           </div>
         )}
       </div>
 
       <div className="p-4">
-        <h3 className="font-semibold text-white text-sm line-clamp-2 mb-2">
+        <h3 className="font-semibold text-ink text-sm line-clamp-2">
           {project.title}
         </h3>
+        <p className="text-xs text-ink/55 mt-0.5 mb-2 truncate">{client ? client.name : "Sin cliente"}</p>
 
-        <p className="text-xs text-white/50 line-clamp-2 mb-3">
+        <p className="text-xs text-ink/50 line-clamp-2 mb-3">
           {project.short_description || "Sin descripción"}
         </p>
 

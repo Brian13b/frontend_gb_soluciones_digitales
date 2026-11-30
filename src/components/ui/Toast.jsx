@@ -52,7 +52,7 @@ export default function Toast({ type = "info", message, actionLabel, onAction, d
           <div className="flex items-start gap-3">
             <IconComponent size={20} className={`flex-shrink-0 mt-0.5 ${config.textColor}`} />
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-white/90 break-words">{message}</p>
+              <p className="text-sm text-ink/90 break-words">{message}</p>
               {actionLabel && (
                 <button
                   onClick={() => {
@@ -67,7 +67,7 @@ export default function Toast({ type = "info", message, actionLabel, onAction, d
             </div>
             <button
               onClick={() => setVisible(false)}
-              className="flex-shrink-0 text-white/40 hover:text-white/80 transition-colors"
+              className="flex-shrink-0 text-ink/40 hover:text-ink/80 transition-colors"
             >
               <X size={18} />
             </button>
