@@ -37,7 +37,7 @@ function whatsappLink(c) {
 
 function Section({ title, aside, children }) {
   return (
-    <section className="py-6 first:pt-0 border-t border-ink/[0.07] first:border-t-0">
+    <section className="glass rounded-2xl p-5 mb-5 last:mb-0">
       <div className="flex items-baseline justify-between gap-4 mb-3">
         <h2 className="text-sm font-semibold text-ink">{title}</h2>
         {aside}

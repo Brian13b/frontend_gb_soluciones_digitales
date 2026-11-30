@@ -37,3 +37,13 @@ export const PROJECT_STATUSES = {
   pausado: { label: "Pausado", color: "text-yellow-300", bg: "bg-yellow-500/20" },
   finalizado: { label: "Finalizado", color: "text-green-300", bg: "bg-green-500/20" },
 }
+
+export const TX_TYPES = {
+  ingreso: { label: "Ingreso", color: "text-emerald-300", bg: "bg-emerald-400/10", ring: "ring-emerald-400/20" },
+  gasto: { label: "Gasto", color: "text-red-300", bg: "bg-red-400/10", ring: "ring-red-400/20" },
+}
+
+export const TX_CATEGORIES = {
+  ingreso: ["Proyecto", "Mantenimiento", "Hosting y dominio", "Consultoría", "Otro"],
+  gasto: ["Hosting y dominio", "Software y licencias", "Publicidad", "Impuestos", "Sueldos y honorarios", "Equipamiento", "Servicios", "Otro"],
+}
