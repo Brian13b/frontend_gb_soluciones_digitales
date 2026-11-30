@@ -147,8 +147,8 @@ export default function DashboardPage() {
           )}
         </header>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_21rem] gap-x-14 gap-y-10">
-          <div>
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-x-14 gap-y-10">
+          <div className="min-w-0">
             <Section
               title="Para hoy"
               aside={
@@ -261,7 +261,7 @@ export default function DashboardPage() {
             </Section>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Section
               title="Presupuestos"
               aside={

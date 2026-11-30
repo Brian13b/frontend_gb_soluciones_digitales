@@ -130,7 +130,7 @@ export default function FinancePage() {
           ) : (
             <div className="space-y-5">
               {totals.length > 0 && (
-                <div className="grid gap-3">
+                <div className="grid grid-cols-1 gap-3">
                   {totals.map(([cur, v]) => {
                     const balance = v.ingreso - v.gasto
                     return (
@@ -162,7 +162,7 @@ export default function FinancePage() {
                   description="Cargá tus ingresos y gastos para llevar la contabilidad al día."
                 />
               ) : (
-                <div className="grid gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {rows.map((t) => {
                     const tp = TX_TYPES[t.type]
                     const income = t.type === "ingreso"

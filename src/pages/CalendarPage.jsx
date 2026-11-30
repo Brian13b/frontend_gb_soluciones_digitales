@@ -114,7 +114,7 @@ export default function CalendarPage() {
         />
         <TasksError message={error} onRetry={reload} onDismiss={dismissError} />
 
-        <div className={`flex-1 min-h-0 overflow-y-auto px-5 md:px-8 py-5 grid gap-5 content-start ${view === "month" ? "xl:grid-cols-[minmax(0,1fr)_22rem]" : ""}`}>
+        <div className={`flex-1 min-h-0 overflow-y-auto px-5 md:px-8 py-5 grid grid-cols-1 gap-5 content-start ${view === "month" ? "xl:grid-cols-[minmax(0,1fr)_22rem]" : ""}`}>
           <section aria-label={view === "week" ? "Semana" : "Mes"} className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <h2 className="text-base font-semibold text-ink first-letter:uppercase mr-auto">

@@ -47,7 +47,7 @@ export default function Toast({ type = "info", message, actionLabel, onAction, d
           animate={{ opacity: 1, y: 0, x: 0 }}
           exit={{ opacity: 0, y: 8, x: 16 }}
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
-          className={`fixed bottom-6 right-6 z-50 max-w-sm ${config.bgColor} ${config.borderColor} border rounded-lg shadow-soft backdrop-blur-sm p-4`}
+          className={`fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 sm:right-6 left-4 sm:left-auto z-50 sm:max-w-sm ${config.bgColor} ${config.borderColor} border rounded-lg shadow-soft backdrop-blur-sm p-4`}
         >
           <div className="flex items-start gap-3">
             <IconComponent size={20} className={`flex-shrink-0 mt-0.5 ${config.textColor}`} />

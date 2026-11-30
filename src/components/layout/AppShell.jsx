@@ -38,7 +38,7 @@ export default function AppShell({ children }) {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden sticky top-0 z-30 flex items-center justify-between h-16 px-4 bg-charcoal-900/90 backdrop-blur-md border-b border-ink/[0.06]"
+          className="md:hidden sticky top-0 z-30 flex items-center justify-between shrink-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] bg-charcoal-900/90 backdrop-blur-md border-b border-ink/[0.06]"
         >
           <motion.button
             whileTap={{ scale: 0.95 }}
@@ -61,7 +61,7 @@ export default function AppShell({ children }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="flex-1 min-h-0 overflow-auto"
+          className="flex-1 min-h-0 min-w-0 overflow-auto pb-[env(safe-area-inset-bottom)]"
         >
           {children}
         </motion.div>
